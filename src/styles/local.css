@@ -1,0 +1,245 @@
+.local {
+  --bg: var(--blue);
+  --ink: #fff;
+  position: relative;
+  z-index: var(--z-solid);
+  height: 215svh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.local__pin {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: clip;
+}
+
+.local__photo {
+  position: relative;
+  min-height: 46svh;
+  overflow: hidden;
+}
+
+.local__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(rgb(6 16 79 / 0.62), rgb(6 16 79 / 0));
+}
+
+/* Two halves of one panorama. */
+.local__wide {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: flex;
+  width: max(100%, 100svh);
+  height: 100%;
+  translate: -50% 0;
+  scale: calc(1.16 - var(--lift, 1) * 0.16);
+}
+
+.local__wide img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.local__wide img:first-child {
+  object-position: 100% 30%;
+}
+
+.local__wide img:last-child {
+  object-position: 0 30%;
+}
+
+.local__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.4rem clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  padding: 2.4rem var(--gutter) 2.6rem;
+  background: var(--bg);
+}
+
+.local h2 {
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.local__lead {
+  grid-column: 1;
+  max-width: 34rem;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.local__facts {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.local__facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+}
+
+.local__facts dt {
+  font: 600 1.125rem/1.45 var(--display);
+}
+
+.local__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.slot {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+}
+
+.slot span {
+  white-space: nowrap;
+}
+
+.local__actions {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(#2419c4 0 0.3rem, var(--blue) 0.3rem 2.7rem, #0a047a 2.7rem 3.1rem);
+  will-change: transform;
+}
+
+.shutter::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.6rem;
+  background: #06034f;
+}
+
+.shutter span {
+  font: 700 min(23vw, 42svh) / 0.8 var(--display);
+  max-width: 5em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.local--flat {
+  height: auto;
+}
+
+.local--flat .shutter {
+  display: none;
+}
+
+.foot {
+  position: relative;
+  z-index: var(--z-solid);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  padding: 4.5rem var(--gutter) 2.5rem;
+  background: var(--navy);
+  color: #fff;
+}
+
+.foot__logo svg {
+  display: block;
+  width: min(34rem, 60vw);
+  height: auto;
+}
+
+.foot .logo__smile {
+  fill: var(--red);
+}
+
+.foot__links {
+  display: grid;
+  gap: 0.3rem;
+  font: 600 1.375rem/1.4 var(--display);
+}
+
+.foot__links a {
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.25s;
+}
+
+.foot__links a:hover {
+  text-decoration-color: currentColor;
+}
+
+.foot__note {
+  grid-column: 1 / -1;
+  max-width: 46rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1), (max-height: 540px) {
+  .local__photo {
+    min-height: 34svh;
+  }
+
+  .local__wide {
+    width: max(100%, 84svh);
+    translate: -47% 0;
+  }
+
+  .local__card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.6rem var(--gutter) 1.6rem;
+  }
+
+  .local__facts {
+    grid-column: 1;
+    grid-row: auto;
+    gap: 0.45rem;
+  }
+
+  .local__facts div {
+    grid-template-columns: 5.6rem 1fr;
+    gap: 0.6rem;
+  }
+
+  .local__facts dt,
+  .local__facts dd {
+    font-size: 0.9688rem;
+    line-height: 1.4;
+  }
+
+  .local__actions .btn--big {
+    width: 100%;
+  }
+
+  .local__actions .btn--line {
+    flex: 1;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+    padding-top: 3.5rem;
+  }
+}

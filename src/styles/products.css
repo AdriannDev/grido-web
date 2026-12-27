@@ -1,0 +1,352 @@
+.prism {
+  position: relative;
+  z-index: var(--z-solid);
+  height: calc((1 + (var(--sides, 5) - 1) * 1.15) * 100svh);
+  background: var(--navy);
+}
+
+.prism__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  perspective: 160vw;
+}
+
+.prism__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  /* Taller than the window, so that tilting with the mouse never shows what is behind. */
+  box-shadow: 0 5svh var(--bg), 0 -5svh var(--bg);
+  color: var(--ink);
+  transform: rotateY(calc(var(--i) * 72deg)) translateZ(var(--apothem, 69vw));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Sides turned away from the light get darker. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: -5svh 0;
+  background: var(--navy);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+  transform: translateZ(2px);
+}
+
+.prism--flat .face::after {
+  display: none;
+}
+
+.face__title {
+  position: absolute;
+  top: 10.5svh;
+  inset-inline: 0;
+  font-weight: 700;
+  line-height: 0.82;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.face__items {
+  position: absolute;
+  inset: auto var(--gutter) 9.5svh;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 2vw;
+  max-width: 92rem;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+}
+
+.item {
+  display: grid;
+  justify-items: center;
+  gap: 2.2svh;
+  text-align: center;
+  transform-style: preserve-3d;
+}
+
+.item__art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 44svh;
+  transform: translateZ(110px);
+  transition: rotate 0.6s var(--out), scale 0.6s var(--out);
+}
+
+.item__art img {
+  width: auto;
+  max-width: min(106%, 26.5vw);
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 1.1rem 1.2rem rgb(30 4 20 / 0.28));
+}
+
+.face__items[data-count='2'] .item__art img {
+  max-width: min(100%, 38vw);
+}
+
+.face__items .item__art[data-count='4'] img {
+  position: relative;
+  max-width: 11.8vw;
+  max-height: 60%;
+}
+
+.item__art[data-count='4'] img + img {
+  margin-left: -3.4vw;
+}
+
+.face__items .item__art[data-count='4'] img:nth-child(n + 2):nth-child(-n + 3) {
+  max-width: 14.4vw;
+  max-height: 74%;
+  z-index: 1;
+}
+
+.face--palitos .item__art {
+  height: 52svh;
+}
+
+.face--palitos .item:nth-child(1) .item__art {
+  rotate: -9deg;
+}
+
+.face--palitos .item:nth-child(3) .item__art {
+  rotate: 5deg;
+}
+
+@media (hover: hover) {
+  .item:hover .item__art {
+    rotate: -4deg;
+    scale: 1.07;
+  }
+}
+
+.item__text {
+  max-width: 24rem;
+  /* Its own plane: without it, clicks on the button can land on the row behind. */
+  transform: translateZ(1px);
+}
+
+.item h4 {
+  font: 650 clamp(1.3rem, 1.9vw, 1.8rem) / 1.1 var(--display);
+}
+
+.item p {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.item__buy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.item__buy b {
+  font: 650 1.5rem/1 var(--display);
+  white-space: nowrap;
+}
+
+.face__more {
+  position: absolute;
+  inset: auto var(--gutter) 3.2svh;
+  text-align: center;
+  font-weight: 600;
+}
+
+.face__more b {
+  font-weight: 850;
+}
+
+/* Reduced motion: the same faces, one under the other. */
+.prism--flat,
+.prism--flat .prism__pin {
+  height: auto;
+}
+
+.prism--flat .prism__pin,
+.prism--flat .prism__body,
+.prism--flat .face {
+  position: relative;
+  transform: none;
+  perspective: none;
+}
+
+.prism--flat .face {
+  height: 100svh;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) and (min-height: 541px), (max-aspect-ratio: 1/1) {
+  .prism__pin {
+    perspective: 240vw;
+  }
+
+  .face__title {
+    top: 5.7rem;
+  }
+
+  .face__items {
+    inset: 21.5svh var(--gutter) 9.5svh;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-auto-rows: minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+  }
+
+  .item {
+    grid-template-columns: 37vw minmax(0, 1fr);
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    text-align: left;
+  }
+
+  .item__art,
+  .face--palitos .item__art {
+    height: 100%;
+    max-height: 21svh;
+    align-items: center;
+    transform: translateZ(40px);
+  }
+
+  .item__art img {
+    max-width: 38vw;
+    object-position: center;
+  }
+
+  .item__art[data-count='4'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+    width: 32vw;
+  }
+
+  .item__art[data-count='4'] img:nth-child(n) {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+
+  .item__text {
+    justify-self: start;
+  }
+
+  .item p {
+    font-size: 0.9688rem;
+    line-height: 1.3;
+  }
+
+  .item__buy {
+    justify-content: flex-start;
+    gap: 0.6rem;
+    margin-top: 0.45rem;
+  }
+
+  .item__buy b {
+    font-size: 1.1875rem;
+  }
+
+  .item__buy .btn {
+    padding-right: 0.95em;
+    font-size: 1rem;
+  }
+
+  .face__more {
+    bottom: 2.6svh;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .face__title {
+    top: 4.1rem;
+  }
+
+  .face__items .item__art {
+    height: 27svh;
+  }
+
+  .face__items:not([data-count='2']) .item__art img {
+    max-width: 24vw;
+  }
+
+  .item p {
+    font-size: 0.9688rem;
+    line-height: 1.25;
+  }
+
+  .item__buy {
+    margin-top: 0.4rem;
+  }
+
+  .item__buy b {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 900px) and (min-height: 740px), (max-aspect-ratio: 1/1) and (min-height: 740px) {
+  /* With only two products there is room to show them big, text below. */
+  .face__items[data-count='2'] .item {
+    grid-template-columns: 1fr;
+    align-content: center;
+    justify-items: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .face__items[data-count='2'] .item__text {
+    justify-self: center;
+  }
+
+  .face__items[data-count='2'] .item__art {
+    height: 17.5svh;
+    align-items: flex-end;
+  }
+
+  .face__items[data-count='2'] .item__art img {
+    max-width: 78vw;
+  }
+
+  .face__items[data-count='2'] .item__buy {
+    justify-content: center;
+  }
+
+  .face__items[data-count='2'] .item__art[data-count='4'] {
+    display: flex;
+    width: auto;
+  }
+
+  .face__items .item__art[data-count='4'] img:nth-child(n) {
+    width: auto;
+    max-height: 76%;
+  }
+
+  .face__items .item__art[data-count='4'] img:nth-child(n + 2):nth-child(-n + 3) {
+    max-height: 96%;
+  }
+
+  .face__items .item__art[data-count='4'] img + img {
+    margin-left: -7vw;
+  }
+}

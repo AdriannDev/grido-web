@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Grido Santa Catalina | 38 sabores de helado argentino</title>
+    <meta name="description" content="Descubre los 38 sabores de Grido, mira qué lleva cada uno, arma tu pote y escríbenos por WhatsApp. Muy pronto en Santa Catalina, La Victoria." />
+    <meta name="theme-color" content="#10069f" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <noscript><style>.loader { display: none }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#carta">Ir a la carta de sabores</a>
+
+    <div class="loader" role="status">
+      <svg class="loader__smile" viewBox="0 0 220 110" aria-hidden="true"><path d="M14 18c30 88 162 88 192 0" pathLength="1" /></svg>
+      <span class="sr-only">Sirviendo los helados</span>
+    </div>
+
+    <div class="field" aria-hidden="true"></div>
+    <canvas class="stage" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <a class="top__logo" href="#inicio" aria-label="Grido Santa Catalina, volver al inicio"></a>
+      <nav class="top__nav" aria-label="Secciones">
+        <a href="#sabores">Sabores</a>
+        <a href="#pote">Arma tu pote</a>
+        <a href="#productos">Productos</a>
+        <a href="#local">El local</a>
+      </nav>
+      <a class="btn btn--wa top__wa" data-wa="general" href="#local"><span class="wa-icon"></span><span>WhatsApp</span></a>
+    </header>
+
+    <main>
+      <div class="journey" id="journey" data-head="var(--ink)" data-head-on="var(--bg)" data-head-smile="var(--smile)" data-nav="">
+        <span class="anchor" id="inicio"></span>
+        <span class="anchor" id="sabores"></span>
+
+        <div class="journey__back">
+          <h1 class="hero-title">
+            <span class="sr-only">¿Qué te provoca? Helados Grido en Santa Catalina</span>
+            <span class="hero-title__a" aria-hidden="true">¿Qué te</span>
+            <span class="hero-title__b" aria-hidden="true"
+              ><span class="hero-title__pro"><i>P</i><i>r</i><i>o</i></span
+              ><span class="hero-title__v"><i>v</i><b class="hero-title__base"></b></span
+              ><span class="hero-title__oca"><i>o</i><i>c</i><i>a</i><i>?</i></span></span
+            >
+          </h1>
+          <p class="name" aria-hidden="true"></p>
+          <div class="scoop-spot" aria-hidden="true"></div>
+        </div>
+
+        <div class="journey__front">
+          <section class="hero-ui" aria-label="Presentación">
+            <p class="hero-ui__copy">38 sabores de helado argentino. Mira qué lleva cada uno y pídelo por WhatsApp.</p>
+            <div class="hero-ui__actions">
+              <a class="btn btn--wa btn--big" data-wa="general" href="#local"><span class="wa-icon"></span><span data-status="cta"></span></a>
+              <a class="btn btn--line btn--big" href="#sabores">Ver los 38 sabores</a>
+            </div>
+            <p class="hero-ui__also">También en <a data-link="pedidosya" target="_blank" rel="noopener">PedidosYa</a> y <a data-link="rappi" target="_blank" rel="noopener">Rappi</a></p>
+            <p class="hero-ui__hint">Toca una bola para cambiar su sabor</p>
+            <div class="hero-ui__scoops"></div>
+          </section>
+
+          <section class="show-ui" aria-labelledby="flavor-name" hidden>
+            <h2 class="sr-only" id="flavor-name" aria-live="polite"></h2>
+            <div class="tabs" role="group" aria-label="Familias de sabores"></div>
+            <button class="arrow arrow--prev" type="button" aria-label="Sabor anterior"></button>
+            <button class="arrow arrow--next" type="button" aria-label="Sabor siguiente"></button>
+            <div class="show-ui__about">
+              <p class="show-ui__line"></p>
+              <div class="show-ui__contains">
+                <h3>Lleva</h3>
+                <ul></ul>
+              </div>
+            </div>
+            <div class="show-ui__buy">
+              <p class="show-ui__facts"></p>
+              <div class="show-ui__actions">
+                <a class="btn btn--wa btn--big" data-wa="flavor" href="#local"><span class="wa-icon"></span><span>Pedir este sabor</span></a>
+                <button class="btn btn--line" type="button" data-add></button>
+              </div>
+            </div>
+            <ol class="rail" aria-label="Los 38 sabores"></ol>
+          </section>
+        </div>
+      </div>
+
+      <section class="pot" id="pote" data-head="#06104f" data-head-bg="#d3efff" data-head-on="#ffffff" data-head-smile="#e4002b" aria-labelledby="pot-title">
+        <div class="pot__back"></div>
+        <div class="pot__side">
+          <div class="pot__pin pot__pin--back"><h2 class="pot__title" id="pot-title">Arma <br />tu pote</h2></div>
+          <div class="pot__pin pot__pin--front">
+            <div class="pot__stage" aria-hidden="true"></div>
+            <div class="pot__panel">
+              <fieldset class="sizes"><legend class="sr-only">Tamaño del pote</legend></fieldset>
+              <ul class="picks" aria-label="Sabores en tu pote"></ul>
+              <div class="pot__order">
+                <a class="btn btn--wa btn--big" data-wa="pot" href="#local"><span class="wa-icon"></span><span>Pedir por WhatsApp</span></a>
+                <p class="pot__price" aria-live="polite"></p>
+                <p class="pot__also">También en <a data-link="pedidosya" target="_blank" rel="noopener">PedidosYa</a> y <a data-link="rappi" target="_blank" rel="noopener">Rappi</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="menu" id="carta">
+          <h3 class="menu__title">Elige tus sabores</h3>
+          <div class="menu__filters" role="group" aria-label="Filtrar por antojo"></div>
+          <ul class="menu__list"></ul>
+          <p class="menu__note">Calorías por bola de 60 g, según la tabla nutricional de Grido Perú. Si tienes alguna alergia, consúltanos antes de pedir.</p>
+        </div>
+        <div class="pot__bar">
+          <a class="pot__mini" href="#pote" aria-label="Ver mi pote"></a>
+          <a class="btn btn--wa" data-wa="pot" href="#local"><span class="wa-icon"></span><span>Pedir mi pote</span></a>
+        </div>
+      </section>
+
+      <section class="prism" id="productos" data-head="#4a0620" aria-labelledby="products-title">
+        <h2 class="sr-only" id="products-title">Productos</h2>
+        <div class="prism__pin"><div class="prism__body"></div></div>
+      </section>
+
+      <section class="tunnel" id="redes" data-head="#ffffff" data-head-on="#10069f" data-head-smile="#e4002b" data-nav="productos" aria-labelledby="tunnel-title">
+        <div class="tunnel__pin">
+          <h2 id="tunnel-title"><span class="tunnel__word">Se ve <br />rico</span> <span class="tunnel__word">porque <br />es rico</span></h2>
+          <div class="tunnel__space" aria-hidden="true"></div>
+          <a class="btn btn--solid btn--big tunnel__link" data-link="instagramPeru" target="_blank" rel="noopener">Ver @gridoperu en Instagram</a>
+        </div>
+      </section>
+
+      <section class="local" id="local" data-head="#ffffff" data-head-on="#10069f" data-head-smile="#e4002b" aria-labelledby="local-title">
+        <div class="local__pin">
+          <div class="local__photo" role="img" aria-label="Una niña y su mamá se ríen con sus conos de fresa y chocolate dentro de una heladería Grido">
+            <div class="local__wide">
+              <img src="/img/social/nina.webp" alt="" width="1440" height="1158" loading="lazy" />
+              <img src="/img/social/mama.webp" alt="" width="1440" height="1158" loading="lazy" />
+            </div>
+          </div>
+          <div class="local__card">
+            <h2 id="local-title"></h2>
+            <p class="local__lead"></p>
+            <dl class="local__facts"></dl>
+            <div class="local__actions">
+              <a class="btn btn--wa btn--big" data-wa="general" href="#local"><span class="wa-icon"></span><span data-status="cta"></span></a>
+              <a class="btn btn--line" data-link="pedidosya" target="_blank" rel="noopener">PedidosYa</a>
+              <a class="btn btn--line" data-link="rappi" target="_blank" rel="noopener">Rappi</a>
+            </div>
+          </div>
+          <div class="shutter" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" data-head="#ffffff" data-head-on="#06104f" data-head-smile="#e4002b" data-nav="local">
+      <div class="foot__logo" aria-hidden="true"></div>
+      <div class="foot__links">
+        <a data-wa="general" href="#local">WhatsApp</a>
+        <a data-link="pedidosya" target="_blank" rel="noopener">PedidosYa</a>
+        <a data-link="rappi" target="_blank" rel="noopener">Rappi</a>
+        <a data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="foot__note"></p>
+    </footer>
+
+    <dialog class="chat" aria-labelledby="chat-title">
+      <form method="dialog" class="chat__top">
+        <span class="chat__avatar" aria-hidden="true"></span>
+        <div>
+          <h2 id="chat-title"></h2>
+          <p class="chat__phone"></p>
+        </div>
+        <button class="chat__close" aria-label="Cerrar"></button>
+      </form>
+      <div class="chat__room"><p class="chat__bubble"></p></div>
+      <div class="chat__foot">
+        <p>Así llegará tu mensaje. El número del local todavía es de muestra, por eso WhatsApp te pedirá elegir un contacto.</p>
+        <a class="btn btn--go btn--big" target="_blank" rel="noopener"><span class="wa-icon"></span><span>Abrir en WhatsApp</span></a>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
